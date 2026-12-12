@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071018">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KITT Local">
+  <title>KITT Local</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    :root{color-scheme:dark;--cyan:#62dff4;--panel:#0d1a24;--ink:#e5edf2;--muted:#a6bac6}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142735,#071018 58%);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+    main{max-width:700px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:22px 0}
+    header{margin-bottom:18px}
+    .scanner {
+      margin-top: 16px;
+      padding: 9px 12px;
+      border: 1px solid #49414a;
+      border-radius: 6px 6px 10px 10px;
+      background: linear-gradient(#253038, #0b1017 46%, #1b222a);
+      box-shadow: inset 0 1px #ffffff12, 0 9px 20px #0007;
+    }
+    .scanner-track {
+      position: relative;
+      height: clamp(15px, 4.5vw, 25px);
+      overflow: hidden;
+      border: 1px solid #642334;
+      border-radius: 3px;
+      background: linear-gradient(#25080e, #4b111c 53%, #19060a);
+      box-shadow: 0 0 12px #e42a462c;
+    }
+    .scanner-light {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 33.333%;
+      background: radial-gradient(ellipse closest-side, #fff0df, #ff6972 26%, #ff2344 55%, #d2123699 78%, transparent);
+      transform: translateX(100%);
+      animation: scanner-sweep 1.5s ease-in-out infinite alternate;
+    }
+    .scanner-track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, #fff1, transparent 42%, #0006 100%),
+                  repeating-linear-gradient(to right, #160609 0 2px, transparent 2px 6.6667%);
+      pointer-events: none;
+    }
+    @keyframes scanner-sweep {
+      from { transform: translateX(-40%); }
+      to { transform: translateX(240%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scanner-light { animation: none; }
+    }
+    h1{font-size:20px;letter-spacing:.13em;color:var(--cyan);margin:0}.sub{font-size:13px;color:var(--muted);margin-top:4px}.panel{background:rgba(13,26,36,.94);border:1px solid #29404d;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 14px 36px #0004}
+    label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}input,textarea,button{font:inherit;border-radius:10px}input,textarea{width:100%;background:#071018;color:var(--ink);border:1px solid #395361;padding:12px;outline:none}input:focus,textarea:focus{border-color:var(--cyan)}textarea{resize:vertical;min-height:72px;max-height:180px}button{background:#163d4b;color:var(--ink);border:1px solid #2d8293;padding:11px 14px;font-weight:650}button:disabled{opacity:.5}.row{display:flex;gap:8px;align-items:center}.row button{flex:0 0 auto}.hint{font-size:13px;line-height:1.5;color:var(--muted);margin:10px 0 0}.chat{flex:1;min-height:180px}.turn{white-space:pre-wrap;line-height:1.5;padding:12px;border-radius:12px;margin:9px 0;background:#08131b}.turn.you{border-left:3px solid var(--cyan)}.turn.kitt{border-left:3px solid #bd2638}.who{font-size:12px;letter-spacing:.08em;color:var(--muted);margin-bottom:5px}.compose{position:sticky;bottom:env(safe-area-inset-bottom)}#status{font-size:13px;color:var(--muted);min-height:18px;margin-top:8px}.secondary{background:#111e26;border-color:#395361;font-size:13px;padding:9px}.hidden{display:none!important}
+  </style>
+</head>
+<body><main>
+  <header>
+    <h1>KITT LOCAL</h1>
+    <div class="sub">Your computer-hosted KITT • same local memory</div>
+    <div class="scanner" aria-hidden="true">
+      <div class="scanner-track"><div class="scanner-light"></div></div>
+    </div>
+  </header>
+  <section class="panel" id="connectPanel">
+    <label for="pin">One-session access code from KITT Local</label>
+    <div class="row"><input id="pin" type="password" autocomplete="off" autocapitalize="none" placeholder="Enter code shown on your PC"><button id="connect">Connect</button></div>
+    <p class="hint">Your phone and computer must be on the same private Wi-Fi. The code expires when you stop the Phone link on the PC.</p>
+    <p id="connectStatus" class="hint" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel chat" id="chat" aria-live="polite"><div class="hint">Connect to begin. Messages are processed by KITT on your computer.</div></section>
+  <section class="panel compose hidden" id="compose">
+    <label style="display:flex;align-items:center;gap:9px"><input id="serious" type="checkbox" style="width:18px;height:18px;accent-color:#ed344c"> Serious Mode <span class="hint" style="margin:0">(shared with PC and Com-link)</span></label>
+    <label for="message">Message KITT</label>
+    <textarea id="message" maxlength="2000" placeholder="What would you like to ask, Will?"></textarea>
+    <div class="row" style="margin-top:9px"><button id="record" class="secondary">Record on phone</button><button id="send" style="flex:1">Send to KITT</button><button id="play" class="secondary hidden">Play reply</button></div>
+    <div id="status"></div>
+    <p class="hint">Messages and optional, user-started audio go over encrypted local Wi-Fi to KITT Local. Phone audio is transcribed on your PC and discarded; only the final reply text is sent to ElevenLabs. KITT never uses the phone camera.</p>
+    <button id="forget" class="secondary" style="margin-top:10px">Forget access code</button>
+  </section>
+</main>
+<script>
+(()=>{
+  const pin=document.querySelector('#pin'), connect=document.querySelector('#connect'), connectPanel=document.querySelector('#connectPanel'), compose=document.querySelector('#compose'), status=document.querySelector('#status'), chat=document.querySelector('#chat'), message=document.querySelector('#message'), send=document.querySelector('#send'), play=document.querySelector('#play'), recordButton=document.querySelector('#record'), serious=document.querySelector('#serious');
+  let access=sessionStorage.getItem('kitt_pin')||'', audioUrl='';
+  function add(who,text){const box=document.createElement('div');box.className='turn '+(who==='You'?'you':'kitt');const title=document.createElement('div');title.className='who';title.textContent=who;const body=document.createElement('div');body.textContent=text;box.append(title,body);chat.append(box);chat.scrollTop=chat.scrollHeight;}
+  async function connected(){const connectStatus=document.querySelector('#connectStatus');connect.disabled=true;connectStatus.textContent='Checking the private KITT link…';try{const r=await fetch('/api/health',{headers:{'Authorization':'Bearer '+access}});if(!r.ok)throw new Error(r.status===401?'The access code was rejected or expired. Start Phone link on the PC and enter its current code.':'KITT Local could not verify this connection ('+r.status+').');const data=await r.json();sessionStorage.setItem('kitt_pin',access);connectPanel.classList.add('hidden');compose.classList.remove('hidden');serious.checked=!!data.serious_mode;status.textContent=data.chat_ready?'Connected to local KITT.':'KITT is reachable, but its local model is unavailable.';message.focus();}catch(e){sessionStorage.removeItem('kitt_pin');access='';connectPanel.classList.remove('hidden');compose.classList.add('hidden');connectStatus.textContent=e.message||'KITT Local is disconnected. Check the home PC and link.';}finally{connect.disabled=false;}}
+  if(access){pin.value=access;connected();}
+  connect.onclick=()=>{access=pin.value.trim();if(!access){pin.focus();return;}connected();};
+  serious.onchange=async()=>{try{const r=await fetch('/api/mode',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+access},body:JSON.stringify({serious_mode:serious.checked})});if(!r.ok)throw new Error();status.textContent=serious.checked?'Serious Mode on for all KITT clients.':'Serious Mode off for all KITT clients.';}catch(_){serious.checked=!serious.checked;status.textContent='Could not update shared Serious Mode.';}};
+  document.querySelector('#forget').onclick=()=>{sessionStorage.removeItem('kitt_pin');access='';connectPanel.classList.remove('hidden');compose.classList.add('hidden');pin.value='';};
+  async function ask(){const text=message.value.trim();if(!text||!access)return;message.value='';send.disabled=true;status.textContent='KITT is considering the matter…';add('You',text);
+    try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+access},body:JSON.stringify({text,speak:true,serious_mode:serious.checked})});if(res.status===401){throw new Error('Access code expired. Start Phone link again on your PC and reconnect.');}if(!res.ok){throw new Error('KITT Local could not answer ('+res.status+'). Check the PC link and try again.');}const data=await res.json();add('KITT',data.reply);status.textContent=data.speech_error||'Reply ready.';if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl='';}if(data.audio){const bytes=Uint8Array.from(atob(data.audio),c=>c.charCodeAt(0));audioUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));play.classList.remove('hidden');try{const player=new Audio(audioUrl);await player.play();}catch(_){status.textContent='Reply ready. Tap Play KITT’s reply to hear it.';}}else{play.classList.add('hidden');}}
+    catch(e){status.textContent=e.message;}finally{send.disabled=false;message.focus();}}
+  send.onclick=ask;message.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();}};
+  play.onclick=()=>{if(audioUrl){const player=new Audio(audioUrl);player.play().catch(()=>status.textContent='Audio playback was blocked. Tap Play again.');}};
+  const AudioContextType=window.AudioContext||window.webkitAudioContext;
+  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!AudioContextType){recordButton.disabled=true;recordButton.textContent='Mic needs trusted HTTPS';}
+  let stream=null,ctx=null,source=null,processor=null,chunks=[],recording=false,started=0;
+  recordButton.onclick=async()=>{
+    if(recording){finishRecording();return;}
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
+      ctx=new AudioContextType({sampleRate:16000});await ctx.resume();source=ctx.createMediaStreamSource(stream);processor=ctx.createScriptProcessor(4096,1,1);chunks=[];started=Date.now();recording=true;recordButton.textContent='Stop recording';status.textContent='Recording on phone • up to 20 seconds';
+      processor.onaudioprocess=e=>chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));source.connect(processor);processor.connect(ctx.destination);setTimeout(()=>{if(recording)finishRecording();},20000);
+    }catch(_){status.textContent='Phone microphone unavailable. Check Safari microphone permission and the trusted HTTPS certificate.';cleanupAudio();}
+  };
+  async function finishRecording(){if(!recording)return;recording=false;recordButton.disabled=true;recordButton.textContent='Transcribing on PC…';try{
+    const rate=ctx.sampleRate,count=chunks.reduce((n,c)=>n+c.length,0);if(count<rate/3)throw new Error('Recording was too short.');const samples=new Float32Array(count);let offset=0;for(const part of chunks){samples.set(part,offset);offset+=part.length;}
+    const buffer=new ArrayBuffer(44+count*2),view=new DataView(buffer);const write=(at,s)=>{for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i));};write(0,'RIFF');view.setUint32(4,36+count*2,true);write(8,'WAVE');write(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);write(36,'data');view.setUint32(40,count*2,true);for(let i=0;i<count;i++){const x=Math.max(-1,Math.min(1,samples[i]));view.setInt16(44+i*2,x<0?x*32768:x*32767,true);}cleanupAudio();
+    const res=await fetch('/api/transcribe',{method:'POST',headers:{'Authorization':'Bearer '+access,'Content-Type':'audio/wav'},body:buffer});if(!res.ok)throw new Error(res.status===401?'Access code expired. Reconnect from your PC.':'Local transcription failed ('+res.status+').');const data=await res.json();message.value=data.transcript||'';status.textContent=data.transcript?'Transcribed on your PC. Review, then send.':'No speech recognized. No audio was saved.';message.focus();
+  }catch(e){cleanupAudio();status.textContent=e.message;}finally{recordButton.disabled=false;recordButton.textContent='Record on phone';}}
+  function cleanupAudio(){if(processor){processor.disconnect();processor.onaudioprocess=null;processor=null;}if(source){source.disconnect();source=null;}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(ctx){ctx.close().catch(()=>{});ctx=null;}chunks=[];recording=false;}
+})();
+</script></body></html>

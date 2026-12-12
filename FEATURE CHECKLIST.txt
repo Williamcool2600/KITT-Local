@@ -1,0 +1,38 @@
+KITT LOCAL — FEATURE CHECKLIST
+Source confirmed: desktop shortcut “KITT AI Test” resolves to C:\Users\wsumm\KITT AI. The source contains KITT.py, Start KITT.cmd, and hey_kitt.onnx.
+
+KEPT IN KITT LOCAL
+[+] Hey KITT wake word, using the original hey_kitt.onnx model.
+[+] KITT personality, short spoken replies, conversational follow-ups held in memory.
+[+] Character voice tuned toward KITT's poised, formal, technically confident, loyal, dry-witted manner; the existing ElevenLabs voice ID remains unchanged.
+[+] Local Ollama chat, no OpenAI/ChatGPT API route or cloud fallback.
+[+] Existing general, weather, and Lakers sound clips copied into this separate folder.
+[+] Local time and jokes.
+[+] Explicit camera descriptions using a local Ollama vision model; no frame is uploaded or saved.
+[+] Weather and forecast on request through Open-Meteo; Los Angeles remains the default location.
+[+] News and sports headlines on request through Google News RSS. The original hard-coded NewsAPI credential was deliberately not copied.
+[+] Lakers score on request through ESPN's public scoreboard.
+[+] Clear microphone choice, timed capture, push-to-talk fallback, no raw recording retention.
+[+] Quick-command buttons for time, jokes, weather, headlines, sports, Lakers scores, and explicit local camera requests.
+[+] Local-only readiness check for Ollama/models, wake-word file, transcription dependency, microphone selection, and ElevenLabs setup.
+[+] Configurable weather city; Los Angeles remains the default.
+[+] Persistent local memory starts with the preferred name Will. KITT saves only user-requested facts, offers Remember/Forget commands and a review/edit window, and never imports the legacy conversation history.
+[+] Updated KITT character voice: calm, polished, courteous, technically confident, loyal, dryly witty, and willing to gently challenge or ask a useful follow-up; no invented vehicle sensors or controls.
+[+] Opt-in idle check-ins. The user chooses 30/60/120/240 minutes; KITT waits for that idle period before a brief local-model check-in. Off by default; no background audio/activity monitoring.
+[+] Windows notification-area tray mode. Closing or hiding the window leaves the app running; the tray menu restores it, stops wake listening, or exits. Wake listening is still separately user-controlled.
+[+] Optional Windows sign-in launcher and optional start-wake-on-open setting. Both microphone auto-start and app sign-in launch are off unless the user selects them.
+[+] Optional local-network iPhone companion. HTTPS with a local, Windows-DPAPI-protected certificate authority and a one-session code gates access to the same Ollama conversation and memory. Tapped phone recordings are sent over encrypted Wi-Fi to local faster-whisper on the PC and are never saved. KITT's final answer can be spoken on the phone; its camera is never requested.
+[+] Optional Windows Com-link client in its own folder. Push-to-talk audio is sent over authenticated HTTPS to KITT Local for home-PC transcription, local chat, and existing ElevenLabs speech; the portable EXE stores only a DPAPI-protected session code and does not save audio/history.
+[+] Shared Serious Mode across KITT Local, the phone web app, and Com-link.
+[+] Responsive scanner-style browser page with text entry and reply playback for a parked Tesla browser on the same private Wi-Fi, if its browser trusts the local HTTPS certificate.
+
+KEPT DISABLED
+[+] Smart-home controls are disabled, consistent with the current Windows source setup.
+
+LIMITATIONS
+- Live internet sources can be unavailable, throttled, or change their response formats.
+- ElevenLabs voice testing requires the user's existing key and voice ID, entered privately in Settings.
+- An end-to-end real microphone/wake-word test requires the user to start listening and speak. No microphone or camera was activated during setup.
+- Phone companion requires both devices on the same private Wi-Fi and one manual iPhone profile installation/trust step; it can then be added to the iPhone home screen. It is not a signed native iOS application.
+- Tesla browser microphone permission and trust of the generated local certificate are unverified on a vehicle. Text input and reply playback use the same browser page, but Tesla voice capture is not claimed as tested. Away-from-home use needs a VPN-enabled Wi-Fi router and a certificate trusted by the car browser; no VPN router is configured and no router/firewall settings were changed.
+- Original KITT folder and its history/recording files are not copied or modified.

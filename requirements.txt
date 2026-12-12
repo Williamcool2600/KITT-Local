@@ -1,0 +1,15 @@
+# Compatible local runtime packages. PyAV 19 removed an argument still used by
+# the current faster-whisper PyPI release; stay on the newest compatible 18.x.
+faster-whisper==1.2.1
+av==18.1.1
+openwakeword==0.6.0
+onnxruntime
+numpy
+sounddevice
+soundfile
+requests
+opencv-python
+pystray==0.19.5
+Pillow>=10
+cryptography>=44
+psutil>=5.9

@@ -1,0 +1,10 @@
+# Python environment and compiled files
+.venv/
+__pycache__/
+*.py[cod]
+
+# Per-computer settings, saved memories, and phone pairing credentials
+/settings.json
+/memory.json
+/memory.tmp
+/.phone_tls/
